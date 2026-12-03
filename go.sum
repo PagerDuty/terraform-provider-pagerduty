@@ -4,8 +4,8 @@ github.com/Microsoft/go-winio v0.6.1 h1:9/kr64B9VUZrLm5YYwbGtUJnMgqWVOdUAXu6Migc
 github.com/Microsoft/go-winio v0.6.1/go.mod h1:LRdKpFKfdobln8UmuiYcKPot9D2v6svN5+sAH+4kjUM=
 github.com/PagerDuty/go-pagerduty v1.8.1-0.20260324212034-e4de2e38c6fa h1:rs7i4tlVWYsshVDrhhJgwvp3NltRv+sU9fCcJddiMoI=
 github.com/PagerDuty/go-pagerduty v1.8.1-0.20260324212034-e4de2e38c6fa/go.mod h1:ilimTqwHSBjmvKeYA/yayDBZvzf/CX4Pwa9Qbhekzok=
-github.com/PagerDuty/go-terraform-client v0.0.0-20261203160311-a342823f73fe h1:rIasv1GvxIUnyW2iMQRpDIi1TEcuYjmKIG/9mkunjoo=
-github.com/PagerDuty/go-terraform-client v0.0.0-20261203160311-a342823f73fe/go.mod h1:r59w5iyN01Qvi734yA5hZldbSeJJmsJzee/1kQ/MK7s=
+github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e h1:hiJgR4PhFcDIiBIS/U0ks/xr5Ko+RP+RCWixS79X1sg=
+github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e/go.mod h1:r59w5iyN01Qvi734yA5hZldbSeJJmsJzee/1kQ/MK7s=
 github.com/ProtonMail/go-crypto v0.0.0-20230923063757-afb1ddc0824c h1:kMFnB0vCcX7IL/m9Y5LO+KQYv+t1CQOiFe6+SV2J7bE=
 github.com/ProtonMail/go-crypto v0.0.0-20230923063757-afb1ddc0824c/go.mod h1:EjAoLdwvbIOoOQr3ihjnSoLZRtE8azugULFRteWMNc0=
 github.com/agext/levenshtein v1.2.3 h1:YB2fHEn0UJagG8T1rrWknE3ZQzWM06O8AMAatNn7lmo=

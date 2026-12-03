@@ -77,4 +77,4 @@ require (
 	gopkg.in/ini.v1 v1.67.0 // indirect
 )
 
-replace github.com/heimweh/go-pagerduty => github.com/PagerDuty/go-terraform-client v0.0.0-20261203160311-a342823f73fe
+replace github.com/heimweh/go-pagerduty => github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e

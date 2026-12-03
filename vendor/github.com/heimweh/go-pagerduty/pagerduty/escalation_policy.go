@@ -22,18 +22,19 @@ type EscalationRule struct {
 
 // EscalationPolicy represents an escalation policy.
 type EscalationPolicy struct {
-	Description     string              `json:"description,omitempty"`
-	EscalationRules []*EscalationRule   `json:"escalation_rules,omitempty"`
-	HTMLURL         string              `json:"html_url,omitempty"`
-	ID              string              `json:"id,omitempty"`
-	Name            string              `json:"name,omitempty"`
-	NumLoops        *int                `json:"num_loops,omitempty"`
-	RepeatEnabled   bool                `json:"repeat_enabled,omitempty"`
-	Self            string              `json:"self,omitempty"`
-	Services        []*ServiceReference `json:"services,omitempty"`
-	Summary         string              `json:"summary,omitempty"`
-	Teams           []*TeamReference    `json:"teams"`
-	Type            string              `json:"type,omitempty"`
+	Description            string              `json:"description,omitempty"`
+	EscalationRules        []*EscalationRule   `json:"escalation_rules,omitempty"`
+	HTMLURL                string              `json:"html_url,omitempty"`
+	ID                     string              `json:"id,omitempty"`
+	Name                   string              `json:"name,omitempty"`
+	NumLoops               *int                `json:"num_loops,omitempty"`
+	RepeatEnabled          bool                `json:"repeat_enabled,omitempty"`
+	Self                   string              `json:"self,omitempty"`
+	SendOchonsThroughLevel *int                `json:"send_ochons_through_level"`
+	Services               []*ServiceReference `json:"services,omitempty"`
+	Summary                string              `json:"summary,omitempty"`
+	Teams                  []*TeamReference    `json:"teams"`
+	Type                   string              `json:"type,omitempty"`
 }
 
 // ListEscalationPoliciesResponse represents a list response of escalation policies.

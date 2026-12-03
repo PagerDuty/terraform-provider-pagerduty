@@ -72,6 +72,8 @@ func TestAccPagerDutyEscalationPolicy_Basic(t *testing.T) {
 						"pagerduty_escalation_policy.foo", "description", "foo"),
 					resource.TestCheckResourceAttr(
 						"pagerduty_escalation_policy.foo", "num_loops", "1"),
+					resource.TestCheckNoResourceAttr(
+						"pagerduty_escalation_policy.foo", "send_ochons_through_level"),
 					resource.TestCheckResourceAttr(
 						"pagerduty_escalation_policy.foo", "rule.#", "1"),
 					resource.TestCheckResourceAttr(
@@ -88,6 +90,8 @@ func TestAccPagerDutyEscalationPolicy_Basic(t *testing.T) {
 						"pagerduty_escalation_policy.foo", "description", "bar"),
 					resource.TestCheckResourceAttr(
 						"pagerduty_escalation_policy.foo", "num_loops", "2"),
+					resource.TestCheckResourceAttr(
+						"pagerduty_escalation_policy.foo", "send_ochons_through_level", "2"),
 					resource.TestCheckResourceAttr(
 						"pagerduty_escalation_policy.foo", "rule.#", "2"),
 					resource.TestCheckResourceAttr(
@@ -397,6 +401,8 @@ resource "pagerduty_escalation_policy" "foo" {
   name        = "%s"
   description = "bar"
   num_loops   = 2
+
+  send_ochons_through_level = 2
 
   rule {
     escalation_delay_in_minutes = 10

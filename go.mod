@@ -76,3 +76,5 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 	gopkg.in/ini.v1 v1.67.0 // indirect
 )
+
+replace github.com/heimweh/go-pagerduty => github.com/kcchoate/go-terraform-client v0.0.0-20261203160311-a342823f73fe

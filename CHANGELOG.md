@@ -1,7 +1,7 @@
 ## Unreleased
 
 ENHANCEMENTS
-* `resource/pagerduty_escalation_policy`: Add `send_ochons_through_level`, which limits on-call handoff notifications to escalation levels up to and including the given level
+* `resource/pagerduty_escalation_policy`: Add `send_ochons_through_level`, which limits on-call handoff notifications to escalation levels up to and including the given level ([1162](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1162))
 
 ## v3.37.0 (Oct 26, 2026)
 

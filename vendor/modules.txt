@@ -256,7 +256,7 @@ github.com/hashicorp/terraform-svchost
 # github.com/hashicorp/yamux v0.1.1
 ## explicit; go 1.15
 github.com/hashicorp/yamux
-# github.com/heimweh/go-pagerduty v0.0.0-20250801140645-0b96cfc9bf17 => github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e
+# github.com/heimweh/go-pagerduty v0.0.0-20261203180707-a75062e83a4e
 ## explicit; go 1.17
 github.com/heimweh/go-pagerduty/pagerduty
 github.com/heimweh/go-pagerduty/persistentconfig
@@ -575,4 +575,3 @@ google.golang.org/protobuf/types/known/timestamppb
 # gopkg.in/ini.v1 v1.67.0
 ## explicit
 gopkg.in/ini.v1
-# github.com/heimweh/go-pagerduty => github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e

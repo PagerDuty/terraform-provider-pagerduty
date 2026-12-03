@@ -16,7 +16,7 @@ require (
 	github.com/hashicorp/terraform-plugin-mux v0.13.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.6.0
-	github.com/heimweh/go-pagerduty v0.0.0-20250801140645-0b96cfc9bf17
+	github.com/heimweh/go-pagerduty v0.0.0-20261203180707-a75062e83a4e
 	golang.org/x/sync v0.22.0
 )
 
@@ -76,5 +76,3 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 	gopkg.in/ini.v1 v1.67.0 // indirect
 )
-
-replace github.com/heimweh/go-pagerduty => github.com/PagerDuty/go-terraform-client v0.0.0-20261203180707-a75062e83a4e

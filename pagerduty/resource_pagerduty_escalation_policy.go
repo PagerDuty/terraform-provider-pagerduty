@@ -37,6 +37,11 @@ func resourcePagerDutyEscalationPolicy() *schema.Resource {
 				Optional:     true,
 				ValidateFunc: validation.IntBetween(0, 9),
 			},
+			"send_ochons_through_level": {
+				Type:         schema.TypeInt,
+				Optional:     true,
+				ValidateFunc: validation.IntAtLeast(1),
+			},
 			"teams": {
 				Type:     schema.TypeList,
 				Optional: true,
@@ -118,6 +123,11 @@ func buildEscalationPolicyStruct(d *schema.ResourceData) *pagerduty.EscalationPo
 
 	loops := d.Get("num_loops").(int)
 	escalationPolicy.NumLoops = &loops
+
+	if attr, ok := d.GetOk("send_ochons_through_level"); ok {
+		level := attr.(int)
+		escalationPolicy.SendOchonsThroughLevel = &level
+	}
 
 	if attr, ok := d.GetOk("teams"); ok {
 		escalationPolicy.Teams = expandTeams(attr.([]interface{}))
@@ -215,6 +225,7 @@ func setResourceEPProps(d *schema.ResourceData, escalationPolicy *pagerduty.Esca
 	d.Set("name", escalationPolicy.Name)
 	d.Set("description", escalationPolicy.Description)
 	d.Set("num_loops", escalationPolicy.NumLoops)
+	d.Set("send_ochons_through_level", escalationPolicy.SendOchonsThroughLevel)
 
 	if err := d.Set("teams", flattenTeams(escalationPolicy.Teams)); err != nil {
 		return fmt.Errorf("error setting teams: %s", err)

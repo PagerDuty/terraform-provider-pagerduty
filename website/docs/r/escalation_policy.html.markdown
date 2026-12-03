@@ -53,7 +53,7 @@ The following arguments are supported:
 * `description` - (Optional) A human-friendly description of the escalation policy.
   If not set, a placeholder of "Managed by Terraform" will be set.
 * `num_loops` - (Optional) The number of times the escalation policy will repeat after reaching the end of its escalation.
-* `send_ochons_through_level` - (Optional) Limits on-call handoff notifications to users on escalation levels up to and including this level (1-indexed). Must be at least `1`. When unset, handoff notifications are sent for all levels.
+* `send_ochons_through_level` - (Optional) Limits on-call handoff notifications to users on escalation levels up to and including this level (1-indexed). Must be at least `1`. When unset, handoff notifications are sent for all levels, and any value set outside Terraform (e.g. in the UI) is cleared on the next apply.
 * `rule` - (Required) An Escalation rule block. Escalation rules documented below.
 
 Escalation rules (`rule`) supports the following:

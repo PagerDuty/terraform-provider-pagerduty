@@ -140,17 +140,31 @@ func (r *resourceAlertGroupingSetting) ValidateConfig(ctx context.Context, req r
 		}
 	}
 
+	// An unknown config (e.g. built from a variable) cannot be checked yet.
+	if model.Config.IsUnknown() {
+		return
+	}
+
+	// When the config block is omitted the object is null and has no
+	// attributes, so a lookup in the map yields a nil attr.Value. Treat a
+	// missing attribute the same as a null one instead of dereferencing nil.
+	configAttrs := model.Config.Attributes()
+	configAttrIsNull := func(name string) bool {
+		v, ok := configAttrs[name]
+		return !ok || v == nil || v.IsNull()
+	}
+
 	if t == pagerduty.AlertGroupingSettingContentBasedType || t == pagerduty.AlertGroupingSettingContentBasedIntelligentType {
-		if model.Config.Attributes()["fields"].IsNull() {
+		if configAttrIsNull("fields") {
 			resp.Diagnostics.AddAttributeError(path.Root("config").AtName("fields"), "Invalid value", "'fields' cannot be blank")
 		}
-		if model.Config.Attributes()["aggregate"].IsNull() {
+		if configAttrIsNull("aggregate") {
 			resp.Diagnostics.AddAttributeError(path.Root("config").AtName("aggregate"), "Invalid value", "'aggregate' cannot be blank")
 		}
 	}
 
-	timeout := model.Config.Attributes()["timeout"]
-	if t != pagerduty.AlertGroupingSettingTimeType && !timeout.IsNull() && !timeout.IsUnknown() {
+	timeout, hasTimeout := configAttrs["timeout"]
+	if t != pagerduty.AlertGroupingSettingTimeType && hasTimeout && timeout != nil && !timeout.IsNull() && !timeout.IsUnknown() {
 		resp.Diagnostics.AddAttributeError(
 			path.Root("config").AtName("timeout"),
 			"Invalid configuration",

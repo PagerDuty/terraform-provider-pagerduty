@@ -360,6 +360,15 @@ func customizeServiceIntegrationDiff() schema.CustomizeDiffFunc {
 	}
 
 	return func(context context.Context, diff *schema.ResourceDiff, i interface{}) error {
+		// When the integration key is omitted from state, clear it at plan time
+		// too, so a resource that switches the option on does not show the
+		// previously stored key in the plan before apply.
+		if diff.Get("omit_integration_key_from_state").(bool) {
+			if err := diff.SetNew("integration_key", ""); err != nil {
+				return err
+			}
+		}
+
 		t := diff.Get("type").(string)
 		if t == "generic_email_inbound_integration" && diff.Get("integration_email").(string) == "" && diff.NewValueKnown("integration_email") {
 			return errors.New(errEmailIntegrationMustHaveEmail)
@@ -813,14 +822,6 @@ func resourcePagerDutyServiceIntegrationUpdate(d *schema.ResourceData, meta inte
 
 	if _, _, err := client.Services.UpdateIntegration(service, d.Id(), serviceIntegration); err != nil {
 		return err
-	}
-
-	// Update does not read the integration back, so enforce the
-	// omit_integration_key_from_state option here too (Read/refresh also does).
-	if d.Get("omit_integration_key_from_state").(bool) {
-		if err := d.Set("integration_key", ""); err != nil {
-			return err
-		}
 	}
 
 	return nil

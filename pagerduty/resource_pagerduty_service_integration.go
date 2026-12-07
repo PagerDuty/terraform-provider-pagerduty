@@ -90,7 +90,7 @@ func resourcePagerDutyServiceIntegration() *schema.Resource {
 				Type:        schema.TypeBool,
 				Optional:    true,
 				Default:     false,
-				Description: "When true, the generated `integration_key` is not stored in Terraform state. Read the key at apply time with the `pagerduty_service_integration` ephemeral resource instead. Defaults to false (the key is stored), preserving existing behavior.",
+				Description: "When true, the generated `integration_key` is not stored in Terraform state. Read the key at apply time with the `pagerduty_service_integration` ephemeral resource instead. Defaults to false (the key is stored), preserving existing behavior. Changing this from true back to false repopulates integration_key on the next refresh or apply, not the same one.",
 			},
 			"integration_email": {
 				Type:     schema.TypeString,

@@ -1,5 +1,9 @@
 ## Unreleased
 
+FEATURES
+* **New Ephemeral Resource:** `pagerduty_service_integration` — reads a Service Integration's `integration_key` (routing key) at apply time and returns it as an ephemeral value, so the read never writes the key to Terraform state. Requires Terraform 1.10 or later. ([TODO](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/TODO))
+* `resource/pagerduty_service_integration`: Add `omit_integration_key_from_state` (default `false`). When `true`, the managed resource does not store the generated `integration_key` in state; read it at apply time with the new ephemeral resource instead. Paired with a write-only argument on the consumer, the routing key is kept out of every Terraform state file. ([TODO](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/TODO))
+
 NOTES
 * The provider is now served over Terraform plugin protocol v6. The existing SDKv2 provider is upgraded in place with `tf5to6server` and muxed with the terraform-plugin-framework provider via `tf6muxserver`, so there is no change to existing resources or data sources. Protocol v6 is a prerequisite for exposing ephemeral resources. ([TODO](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/TODO))
 

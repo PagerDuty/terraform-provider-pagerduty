@@ -85,6 +85,12 @@ func resourcePagerDutyServiceIntegration() *schema.Resource {
 					return diag.Diagnostics{}
 				},
 			},
+			"omit_integration_key_from_state": {
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Default:     false,
+				Description: "When true, the generated `integration_key` is not stored in Terraform state. Read the key at apply time with the `pagerduty_service_integration` ephemeral resource instead. Defaults to false (the key is stored), preserving existing behavior.",
+			},
 			"integration_email": {
 				Type:     schema.TypeString,
 				Optional: true,
@@ -683,7 +689,16 @@ func fetchPagerDutyServiceIntegration(d *schema.ResourceData, meta interface{}, 
 			}
 		}
 
-		if serviceIntegration.IntegrationKey != "" {
+		// integration_key is a routing key PagerDuty generates for the
+		// integration. By default it is stored in state. When
+		// omit_integration_key_from_state is set, keep it out of state entirely
+		// (read it at apply time with the pagerduty_service_integration
+		// ephemeral resource instead).
+		if d.Get("omit_integration_key_from_state").(bool) {
+			if err := d.Set("integration_key", ""); err != nil {
+				return retry.RetryableError(err)
+			}
+		} else if serviceIntegration.IntegrationKey != "" {
 			if err := d.Set("integration_key", serviceIntegration.IntegrationKey); err != nil {
 				return retry.RetryableError(err)
 			}
@@ -798,6 +813,14 @@ func resourcePagerDutyServiceIntegrationUpdate(d *schema.ResourceData, meta inte
 
 	if _, _, err := client.Services.UpdateIntegration(service, d.Id(), serviceIntegration); err != nil {
 		return err
+	}
+
+	// Update does not read the integration back, so enforce the
+	// omit_integration_key_from_state option here too (Read/refresh also does).
+	if d.Get("omit_integration_key_from_state").(bool) {
+		if err := d.Set("integration_key", ""); err != nil {
+			return err
+		}
 	}
 
 	return nil

@@ -1,3 +1,8 @@
+## Unreleased
+
+NOTES
+* The provider is now served over Terraform plugin protocol v6. The existing SDKv2 provider is upgraded in place with `tf5to6server` and muxed with the terraform-plugin-framework provider via `tf6muxserver`. Existing resources and data sources are unchanged, but the minimum supported Terraform version is now 1.1 (protocol v6 requires Terraform 1.0+, and 1.1+ when an SDKv2 provider and a framework provider are muxed together, as here). Protocol v6 is also a prerequisite for exposing ephemeral resources. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
+
 ## v3.37.0 (Oct 26, 2026)
 
 ENHANCEMENTS

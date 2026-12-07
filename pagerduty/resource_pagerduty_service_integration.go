@@ -85,6 +85,12 @@ func resourcePagerDutyServiceIntegration() *schema.Resource {
 					return diag.Diagnostics{}
 				},
 			},
+			"omit_integration_key_from_state": {
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Default:     false,
+				Description: "When true, the generated `integration_key` is not stored in Terraform state. Read the key at apply time with the `pagerduty_service_integration` ephemeral resource instead. Defaults to false (the key is stored), preserving existing behavior.",
+			},
 			"integration_email": {
 				Type:     schema.TypeString,
 				Optional: true,
@@ -354,6 +360,15 @@ func customizeServiceIntegrationDiff() schema.CustomizeDiffFunc {
 	}
 
 	return func(context context.Context, diff *schema.ResourceDiff, i interface{}) error {
+		// When the integration key is omitted from state, clear it at plan time
+		// too, so a resource that switches the option on does not show the
+		// previously stored key in the plan before apply.
+		if diff.Get("omit_integration_key_from_state").(bool) {
+			if err := diff.SetNew("integration_key", ""); err != nil {
+				return err
+			}
+		}
+
 		t := diff.Get("type").(string)
 		if t == "generic_email_inbound_integration" && diff.Get("integration_email").(string) == "" && diff.NewValueKnown("integration_email") {
 			return errors.New(errEmailIntegrationMustHaveEmail)
@@ -683,7 +698,16 @@ func fetchPagerDutyServiceIntegration(d *schema.ResourceData, meta interface{}, 
 			}
 		}
 
-		if serviceIntegration.IntegrationKey != "" {
+		// integration_key is a routing key PagerDuty generates for the
+		// integration. By default it is stored in state. When
+		// omit_integration_key_from_state is set, keep it out of state entirely
+		// (read it at apply time with the pagerduty_service_integration
+		// ephemeral resource instead).
+		if d.Get("omit_integration_key_from_state").(bool) {
+			if err := d.Set("integration_key", ""); err != nil {
+				return retry.RetryableError(err)
+			}
+		} else if serviceIntegration.IntegrationKey != "" {
 			if err := d.Set("integration_key", serviceIntegration.IntegrationKey); err != nil {
 				return retry.RetryableError(err)
 			}

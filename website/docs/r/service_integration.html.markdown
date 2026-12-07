@@ -166,6 +166,7 @@ The following arguments are supported:
 
   * `vendor` - (Optional) The ID of the vendor the integration should integrate with (e.g. Datadog or Amazon Cloudwatch).
   * `integration_key` - (Optional) (Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.
+  * `omit_integration_key_from_state` - (Optional) When `true`, the generated `integration_key` is not stored in Terraform state. Read it at apply time with the [`pagerduty_service_integration` ephemeral resource](../ephemeral-resources/service_integration.html.markdown) instead. Defaults to `false` (the key is stored), preserving existing behavior.
   * `integration_email` - (Optional) This is the unique fully-qualified email address used for routing emails to this integration for processing.
 
   * `email_incident_creation` - (Optional) Behaviour of Email Management feature ([explained in PD docs](https://support.pagerduty.com/docs/email-management-filters-and-rules#control-when-a-new-incident-or-alert-is-triggered)). Can be `on_new_email`, `on_new_email_subject`, `only_if_no_open_incidents` or `use_rules`.

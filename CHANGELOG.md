@@ -1,3 +1,8 @@
+## Unreleased
+
+NOTES
+* `provider`: Bump `google.golang.org/grpc` to v1.83.2 and `github.com/klauspost/compress` to v1.20.2 to pick up upstream security fixes ([1168](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1168))
+
 ## v3.37.0 (Oct 26, 2026)
 
 ENHANCEMENTS

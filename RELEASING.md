@@ -18,6 +18,7 @@ Versions follow `vMAJOR.MINOR.PATCH`.
 
 - A resource or attribute is marked deprecated in a minor release, for at least one release, before a major version removes it.
 - A fix for behavior that never worked can ship in a minor release even if it changes a plan. List it under `BREAKING CHANGES` in the changelog so users see it.
+- A security fix can ship in a minor release even if users have to change their configuration. List it under `BREAKING CHANGES` in the changelog and say what to change.
 - Major versions are planned ahead and announced before they ship.
 - Fixes go into the latest release. Older versions do not get backported fixes.
 

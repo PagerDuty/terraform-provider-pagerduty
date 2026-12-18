@@ -1,0 +1,30 @@
+name: Feature request
+description: A new resource, data source, or attribute, or a change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usage questions go in [Discussions](https://github.com/PagerDuty/terraform-provider-pagerduty/discussions/categories/q-a).
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want to manage
+      description: The PagerDuty object or setting you want to manage with Terraform, and why.
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: PagerDuty API endpoint
+      description: A link to the endpoint in the [API reference](https://developer.pagerduty.com/api-reference/), if you know it.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example configuration
+      description: The Terraform you would like to be able to write.
+      render: hcl
+  - type: textarea
+    id: references
+    attributes:
+      label: Related issues or pull requests

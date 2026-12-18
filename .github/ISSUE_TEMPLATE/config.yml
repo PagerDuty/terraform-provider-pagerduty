@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage question
+    url: https://github.com/PagerDuty/terraform-provider-pagerduty/discussions/categories/q-a
+    about: Ask how to use the provider. Maintainers and other users answer here.
+  - name: Security vulnerability
+    url: https://www.pagerduty.com/security/disclosure/
+    about: Report a security problem through PagerDuty's Vulnerability Disclosure Program, not a public issue.

@@ -5,21 +5,29 @@ on:
   pull_request:
     branches:
       - master
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
     -
       name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     -
       name: Set up Go
-      uses: actions/setup-go@v2
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
-        go-version: "1.25"
+        go-version-file: go.mod
     -
-      name: Install cookie
-      run: scripts/gogetcookie.sh
+      name: Check that vendor matches go.mod
+      run: |
+        go mod vendor
+        if [ -n "$(git status --porcelain -- go.mod go.sum vendor)" ]; then
+          git status --short -- go.mod go.sum vendor
+          echo "::error::vendor/ is out of date. Run 'go mod tidy' and 'go mod vendor', then commit the result."
+          exit 1
+        fi
     -
       name: Run tests
       env:

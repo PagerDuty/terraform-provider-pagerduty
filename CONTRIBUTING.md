@@ -76,6 +76,27 @@ To send API calls somewhere other than PagerDuty, such as a local proxy, set `ap
 
 `main.go` combines the two providers into one binary.
 
+## Add a resource or data source
+
+The provider only supports endpoints and fields that are in the public [PagerDuty API reference](https://developer.pagerduty.com/api-reference/). If the API is not documented there yet, the change has to wait.
+
+The provider does not call the PagerDuty API directly. It goes through an API client library, so a new endpoint or field is added to the client first, in its own pull request to that project. Then the provider change uses it.
+
+New resources and data sources go in `pagerdutyplugin/`, which uses `github.com/PagerDuty/go-pagerduty`. The business service files are a good example to follow: `resource_pagerduty_business_service.go`, `data_source_pagerduty_business_service.go`, and their tests.
+
+1. Add a file named `resource_pagerduty_<name>.go` or `data_source_pagerduty_<name>.go`. Use the singular form of the name.
+2. Register the new type in the `Resources` or `DataSources` list in `pagerdutyplugin/provider.go`.
+3. If the API needs an OAuth scope that is not in `availableOauthScopes` in `pagerdutyplugin/config.go`, add it.
+4. Add acceptance tests in a matching `_test.go` file. Set `ProtoV5ProviderFactories` to `testAccProtoV5ProviderFactories()`.
+5. Add the documentation page under `website/docs/r/` for a resource or `website/docs/d/` for a data source.
+
+### Move a resource from `pagerduty/` to `pagerdutyplugin/`
+
+Do the steps above, and also:
+
+- Remove the old implementation from the provider in `pagerduty/provider.go`. Look for the `delete(p.ResourcesMap, ...)` and `delete(p.DataSourcesMap, ...)` lines and add one for yours.
+- Add a test that proves existing users see no change. Apply the configuration with the last released provider, then plan with your build and expect an empty plan. `TestAccPagerDutyBusinessService_SDKv2Compatibility` in `pagerdutyplugin/resource_pagerduty_business_service_test.go` shows how.
+
 ## Dependencies
 
 Dependencies are vendored. If you change `go.mod`, run:
@@ -101,7 +122,26 @@ Then either run `go mod vendor`, or tell Go to ignore the `vendor/` directory wh
 export GOFLAGS="-mod=mod"
 ```
 
-Do not commit the replacement.
+Do not commit a replacement that points to a path on your machine.
+
+### Use a client change that is not released yet
+
+If your pull request depends on a client library change that has not been merged or released, you can point `go.mod` at the commit that has it so the tests can run:
+
+```sh
+go mod edit -replace github.com/PagerDuty/go-pagerduty=github.com/<your-username>/go-pagerduty@<commit>
+go mod tidy
+go mod vendor
+```
+
+Use a commit hash, not a branch name, and say in the pull request that the replacement is there. It has to be gone before the pull request can merge, because a release must not ship code from a personal fork. Once the client change is released, drop the replacement and update to the released version:
+
+```sh
+go mod edit -dropreplace github.com/PagerDuty/go-pagerduty
+go get github.com/PagerDuty/go-pagerduty@latest
+go mod tidy
+go mod vendor
+```
 
 ## Tests
 

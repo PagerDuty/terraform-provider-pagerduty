@@ -1,4 +1,7 @@
-## Unreleased
+## v3.38.0 (Dec 18, 2026)
+
+BREAKING CHANGES
+* `resource/pagerduty_service_integration`: `integration_key` is now marked sensitive, so Terraform no longer shows it in plan output. If you pass it to an `output`, add `sensitive = true` to that output or the plan fails with "Output refers to sensitive values" ([1131](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1131))
 
 NOTES
 * `provider`: Bump `google.golang.org/grpc` to v1.83.2 and `github.com/klauspost/compress` to v1.20.2 to pick up upstream security fixes ([1168](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1168))

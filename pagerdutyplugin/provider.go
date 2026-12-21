@@ -11,6 +11,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/ephemeral"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
@@ -108,6 +109,14 @@ func (p *Provider) Resources(_ context.Context) [](func() resource.Resource) {
 		func() resource.Resource { return &resourceScheduleV2{} },
 	}
 }
+
+func (p *Provider) EphemeralResources(_ context.Context) [](func() ephemeral.EphemeralResource) {
+	return [](func() ephemeral.EphemeralResource){
+		func() ephemeral.EphemeralResource { return &ephemeralServiceIntegration{} },
+	}
+}
+
+var _ provider.ProviderWithEphemeralResources = (*Provider)(nil)
 
 func New() *Provider {
 	return &Provider{}
@@ -219,6 +228,7 @@ func (p *Provider) Configure(ctx context.Context, req provider.ConfigureRequest,
 	p.client = client
 	resp.DataSourceData = client
 	resp.ResourceData = client
+	resp.EphemeralResourceData = client
 }
 
 type UseAppOauthScopedToken struct {

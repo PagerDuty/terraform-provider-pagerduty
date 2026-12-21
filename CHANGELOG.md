@@ -1,3 +1,8 @@
+## Unreleased
+
+NOTES
+* Bump `terraform-plugin-framework` to v1.13.0, `terraform-plugin-go` to v0.25.0 and `terraform-plugin-mux` to v0.17.0, and re-vendor. These versions add support for serving ephemeral resources over Terraform plugin protocol v5, which the provider is already served over (`tf5muxserver`/`tf5server`). This PR does not add an ephemeral resource (see #1166), does not change the protocol, and does not raise the minimum Terraform version. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
+
 ## v3.38.0 (Dec 18, 2026)
 
 BREAKING CHANGES

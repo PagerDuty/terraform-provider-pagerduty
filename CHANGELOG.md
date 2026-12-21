@@ -1,11 +1,11 @@
 ## Unreleased
 
 FEATURES
-* **New Ephemeral Resource:** `pagerduty_service_integration` — reads a Service Integration's `integration_key` (routing key) at apply time and returns it as an ephemeral value, so the read never writes the key to Terraform state. Requires Terraform 1.10 or later. ([TODO](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/TODO))
-* `resource/pagerduty_service_integration`: Add `omit_integration_key_from_state` (default `false`). When `true`, the managed resource does not store the generated `integration_key` in state; read it at apply time with the new ephemeral resource instead. Paired with a write-only argument on the consumer, the routing key is kept out of every Terraform state file. ([TODO](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/TODO))
+* **New Ephemeral Resource:** `pagerduty_service_integration` — reads a Service Integration's `integration_key` (routing key) at apply time and returns it as an ephemeral value, so the read never writes the key to Terraform state. Requires Terraform 1.10 or later. ([1166](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1166))
+* `resource/pagerduty_service_integration`: Add `omit_integration_key_from_state` (default `false`). When `true`, the managed resource does not store the generated `integration_key` in state; read it at apply time with the new ephemeral resource instead. Paired with a write-only argument on the consumer, the routing key is kept out of every Terraform state file. ([1166](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1166))
 
 NOTES
-* Bump `terraform-plugin-framework` to v1.13.0, `terraform-plugin-go` to v0.25.0 and `terraform-plugin-mux` to v0.17.0, and re-vendor. These versions add support for serving ephemeral resources over Terraform plugin protocol v5, which the provider is already served over (`tf5muxserver`/`tf5server`). This PR does not add an ephemeral resource (see #1166), does not change the protocol, and does not raise the minimum Terraform version. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
+* The ephemeral resource is served over Terraform plugin protocol v5, the protocol the provider already uses (`tf5muxserver`/`tf5server`). The `terraform-plugin-framework` v1.13.0 / `terraform-plugin-go` v0.25.0 / `terraform-plugin-mux` v0.17.0 bumps (in #1165) serve ephemeral resources over protocol v5, so there is no protocol v6 migration and no change to the minimum Terraform version. Using the ephemeral resource itself requires Terraform 1.10 or later. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
 
 ## v3.38.0 (Dec 18, 2026)
 

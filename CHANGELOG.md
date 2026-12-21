@@ -1,7 +1,7 @@
 ## Unreleased
 
 NOTES
-* The provider is now served over Terraform plugin protocol v6. The existing SDKv2 provider is upgraded in place with `tf5to6server` and muxed with the terraform-plugin-framework provider via `tf6muxserver`. Existing resources and data sources are unchanged, but the minimum supported Terraform version is now 1.1 (protocol v6 requires Terraform 1.0+, and 1.1+ when an SDKv2 provider and a framework provider are muxed together, as here). Protocol v6 is also a prerequisite for exposing ephemeral resources. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
+* Bump `terraform-plugin-framework` to v1.13.0, `terraform-plugin-go` to v0.25.0 and `terraform-plugin-mux` to v0.17.0, and re-vendor. These versions add support for serving ephemeral resources over Terraform plugin protocol v5, which the provider is already served over (`tf5muxserver`/`tf5server`). This PR does not add an ephemeral resource (see #1166), does not change the protocol, and does not raise the minimum Terraform version. ([1165](https://github.com/PagerDuty/terraform-provider-pagerduty/pull/1165))
 
 ## v3.38.0 (Dec 18, 2026)
 

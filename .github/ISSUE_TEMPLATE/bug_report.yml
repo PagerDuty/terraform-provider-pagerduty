@@ -1,0 +1,79 @@
+name: Bug report
+description: Something in the provider does not work the way the documentation says it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Before you post, remove API keys, tokens, and anything else private from your configuration and output.
+
+        Usage questions go in [Discussions](https://github.com/PagerDuty/terraform-provider-pagerduty/discussions/categories/q-a). Security problems go through [SECURITY.md](https://github.com/PagerDuty/terraform-provider-pagerduty/blob/master/SECURITY.md), not a public issue.
+  - type: input
+    id: terraform-version
+    attributes:
+      label: Terraform version
+      description: Run `terraform -v`.
+      placeholder: "1.9.5"
+    validations:
+      required: true
+  - type: input
+    id: provider-version
+    attributes:
+      label: Provider version
+      description: Shown by `terraform -v` or in `.terraform.lock.hcl`. If you are not on the latest release, try it first. The bug may already be fixed.
+      placeholder: "3.37.0"
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected resources or data sources
+      placeholder: |
+        pagerduty_service
+        pagerduty_escalation_policy
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Terraform configuration
+      description: The smallest configuration that shows the problem.
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the error message or the unexpected plan output.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. terraform apply
+        2. terraform plan
+    validations:
+      required: true
+  - type: input
+    id: debug-output
+    attributes:
+      label: Debug output
+      description: A link to a GitHub Gist with the output of a run with `TF_LOG=INFO` and `TF_LOG_PROVIDER_PAGERDUTY=SECURE` set. That log level hides API keys in request headers. Check the log for anything else private before you share it, and do not paste the log here.
+  - type: input
+    id: panic-output
+    attributes:
+      label: Panic output
+      description: If the provider crashed, a link to a GitHub Gist with the panic output.
+  - type: textarea
+    id: references
+    attributes:
+      label: Related issues or pull requests

@@ -419,7 +419,7 @@ func resourcePagerDutyScheduleDelete(d *schema.ResourceData, meta interface{}) e
 	}
 
 	log.Printf("[INFO] Deleting PagerDuty schedule: %s", scheduleId)
-	// Retrying to give other resources (such as escalation policies) to delete
+	// Retrying to give other resources (such as escalation policies) time to delete
 	retryErr = retry.Retry(2*time.Minute, func() *retry.RetryError {
 		if _, err := client.Schedules.Delete(scheduleId); err != nil {
 			if !isErrCode(err, 400) {

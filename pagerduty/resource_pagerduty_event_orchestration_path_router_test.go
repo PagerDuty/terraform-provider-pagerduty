@@ -214,7 +214,7 @@ func TestAccPagerDutyEventOrchestrationPathRouter_EnableRoutingRule(t *testing.T
 						"pagerduty_event_orchestration_router.router", "set.0.rule.0.disabled", "false"),
 				),
 				// This is unnecessary, because this is the default behaviour of all
-				// tests, it is only here to explicitely state that this is the expected
+				// tests, it is only here to explicitly state that this is the expected
 				// outcome from test.
 				ExpectNonEmptyPlan: false,
 			},

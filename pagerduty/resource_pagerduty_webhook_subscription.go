@@ -61,7 +61,7 @@ func resourcePagerDutyWebhookSubscription() *schema.Resource {
 										Type:     schema.TypeString,
 										Required: true,
 										ForceNew: true,
-										// Suppress the diff shown if the base_image name are equal when both compared in lower case.
+										// Suppress the diff shown if the API returned a redacted value.
 										DiffSuppressFunc: func(k, old, new string, d *schema.ResourceData) bool {
 											if old == "-- redacted --" {
 												return true

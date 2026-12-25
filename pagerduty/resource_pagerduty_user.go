@@ -185,7 +185,7 @@ func resourcePagerDutyUserRead(d *schema.ResourceData, meta interface{}) error {
 		return err
 	}
 
-	log.Printf("[INFO] pooh Reading PagerDuty user %s", d.Id())
+	log.Printf("[INFO] Reading PagerDuty user %s", d.Id())
 
 	return retry.Retry(2*time.Minute, func() *retry.RetryError {
 		user, err := client.Users.GetWithLicense(d.Id(), &pagerduty.GetUserOptions{})
@@ -235,14 +235,14 @@ func resourcePagerDutyUserUpdate(d *schema.ResourceData, meta interface{}) error
 	user := buildUserStruct(d)
 
 	if ok := d.HasChangeExcept("license"); ok {
-		// When not explicitely assigning a new license it's better to the backend
+		// When not explicitly assigning a new license it's better to let the backend
 		// logic assign the license's id.
 		user.License = nil
 	}
 
 	log.Printf("[INFO] Updating PagerDuty user %s", d.Id())
 
-	// Retrying to give other resources (such as escalation policies) to delete
+	// Retrying to give other resources (such as escalation policies) time to delete
 	retryErr := retry.Retry(2*time.Minute, func() *retry.RetryError {
 		if _, _, err := client.Users.Update(d.Id(), user); err != nil {
 			if isErrCode(err, 400) {
@@ -309,7 +309,7 @@ func resourcePagerDutyUserDelete(d *schema.ResourceData, meta interface{}) error
 
 	log.Printf("[INFO] Deleting PagerDuty user %s", d.Id())
 
-	// Retrying to give other resources (such as escalation policies) to delete
+	// Retrying to give other resources (such as escalation policies) time to delete
 	retryErr := retry.Retry(2*time.Minute, func() *retry.RetryError {
 		if _, err := client.Users.Delete(d.Id()); err != nil {
 			if isErrCode(err, 400) {
@@ -327,7 +327,7 @@ func resourcePagerDutyUserDelete(d *schema.ResourceData, meta interface{}) error
 
 	d.SetId("")
 
-	// giving the API time to catchup
+	// giving the API time to catch up
 	time.Sleep(time.Second)
 	return nil
 }

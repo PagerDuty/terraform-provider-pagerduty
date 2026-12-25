@@ -406,7 +406,7 @@ func resourcePagerDutyAutomationActionsActionDelete(d *schema.ResourceData, meta
 	}
 	d.SetId("")
 
-	// giving the API time to catchup
+	// giving the API time to catch up
 	time.Sleep(time.Second)
 	return nil
 }
